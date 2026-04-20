@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | AMPEREX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .timeline {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Base unpowered wire */
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: rgba(0, 240, 255, 0.1);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+      border-radius: 4px;
+    }
+
+    /* Flowing current */
+    .timeline-current {
+      position: absolute;
+      width: 4px;
+      background: linear-gradient(to bottom, transparent, var(--accent-cyber));
+      top: 0;
+      height: calc(var(--scroll-progress, 0) * 100%);
+      left: 50%;
+      margin-left: -2px;
+      border-radius: 4px;
+      z-index: 1;
+      box-shadow: 0 0 15px var(--accent-cyber);
+      will-change: height;
+    }
+
+    /* The bright spark at the end */
+    .timeline-spark {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      top: calc(var(--scroll-progress, 0) * 100%);
+      left: 50%;
+      margin-left: -10px;
+      border-radius: 50%;
+      z-index: 2;
+      transform: translateY(-50%);
+      box-shadow: 0 0 20px #fff, 0 0 40px var(--accent-cyber), 0 0 80px var(--accent-cyber);
+      will-change: top, transform, opacity;
+      animation: chaotic-flicker 0.05s infinite alternate;
+    }
+
+    /* Electrical Arcs shooting from the spark */
+    .timeline-spark::before,
+    .timeline-spark::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 40px;
+      height: 2px;
+      background: #fff;
+      box-shadow: 0 0 15px var(--accent-cyber);
+      transform-origin: left center;
+      animation: arc-whip 0.15s infinite;
+      mix-blend-mode: screen;
+    }
+
+    .timeline-spark::after {
+      width: 30px;
+      animation-duration: 0.1s;
+      animation-direction: reverse;
+      animation-delay: 0.05s;
+    }
+
+    @keyframes chaotic-flicker {
+      0% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+        box-shadow: 0 0 20px #fff, 0 0 40px var(--accent-cyber);
+      }
+
+      100% {
+        opacity: 0.6;
+        transform: translateY(-50%) scale(1.3);
+        box-shadow: 0 0 40px #fff, 0 0 100px var(--accent-cyber);
+      }
+    }
+
+    @keyframes arc-whip {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg) scaleX(1);
+        opacity: 1;
+      }
+
+      20% {
+        transform: translate(-50%, -50%) rotate(45deg) scaleX(1.5);
+        opacity: 0;
+      }
+
+      40% {
+        transform: translate(-50%, -50%) rotate(135deg) scaleX(0.5);
+        opacity: 1;
+      }
+
+      60% {
+        transform: translate(-50%, -50%) rotate(210deg) scaleX(2);
+        opacity: 0;
+      }
+
+      80% {
+        transform: translate(-50%, -50%) rotate(300deg) scaleX(1.2);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg) scaleX(0.8);
+        opacity: 0;
+      }
+    }
+
+    /* Real Electrical Spark Effect */
+    .electric-spark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 2px;
+      height: 12px;
+      background: #fff;
+      border-radius: 2px;
+      box-shadow: 0 0 10px #fff, 0 0 20px #ffeb3b;
+      transform-origin: center bottom;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+    }
+
+    @keyframes spark-shoot {
+      0% {
+        transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scaleY(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-100px) scaleY(0.1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes spark-core-glow {
+      0% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 15px #fff, 0 0 30px #ffeb3b; }
+      100% { transform: translate(-50%, -50%) scale(1.4); box-shadow: 0 0 30px #fff, 0 0 60px #ffeb3b; }
+    }
+
+    .timeline-container {
+      padding: 10px 40px;
+      position: relative;
+      background: inherit;
+      width: 50%;
+    }
+
+    /* Unpowered Node */
+    .timeline-container::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      right: -10px;
+      background-color: var(--bg-surface);
+      border: 4px solid rgba(0, 240, 255, 0.2);
+      top: 30px;
+      border-radius: 50%;
+      z-index: 3;
+      transition: all 0.5s ease;
+    }
+
+    /* Powered Node */
+    .timeline-container.powered::after {
+      border-color: #fff;
+      background-color: var(--accent-cyber);
+      box-shadow: 0 0 20px var(--accent-cyber), 0 0 40px var(--accent-cyber);
+      transform: scale(1.2);
+    }
+
+    .left {
+      left: 0;
+    }
+
+    .right {
+      left: 50%;
+    }
+
+    .right::after {
+      left: -10px;
+    }
+
+    @media screen and (max-width: 768px) {
+
+      .timeline::after,
+      .timeline-current {
+        left: 31px;
+      }
+
+      .timeline-spark {
+        left: 31px;
+      }
+
+      .timeline-container {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+
+      .timeline-container::after {
+        left: 21px;
+      }
+
+      .right {
+        left: 0%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Systems -->
+  <div id="canvas-container"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 0L35 15H25V40L5 20H15V0H20Z" fill="url(#paint_logo)" />
+          <path d="M12 25H28M8 30H32" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="paint_logo" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#00F0FF" />
+              <stop offset="1" stop-color="#FF003C" />
+            </linearGradient>
+          </defs>
+        </svg>
+        AMPEREX
+      </a>
+      <button class="menu-toggle">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="faculty.html">Faculty</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="events.html" class="active">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html" class="btn-nav">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1 class="glow-text reveal">Timeline of <span class="text-gradient">Innovation</span></h1>
+      <p class="reveal delay-100">Hackathons, symposiums, and workshops pushing the boundaries of engineering.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="timeline">
+        <div class="timeline-current"></div>
+        <div class="timeline-spark"></div>
+
+        <div class="timeline-container left reveal-left delay-100">
+          <div class="glass-card" style="padding: 2rem;">
+            <div style="font-family: var(--font-mono); color: var(--accent-cyber); margin-bottom: 0.5rem;">March 2026
+            </div>
+            <h3>Electro-Hack 3.0</h3>
+            <p style="margin-top: 1rem;">A 48-hour hardware and IoT hackathon. Build smart devices and autonomous
+              drones.</p>
+          </div>
+        </div>
+
+        <div class="timeline-container right reveal-right delay-200">
+          <div class="glass-card" style="padding: 2rem;">
+            <div style="font-family: var(--font-mono); color: var(--accent-cyber); margin-bottom: 0.5rem;">May 2026
+            </div>
+            <h3>National Symposium: GRID</h3>
+            <p style="margin-top: 1rem;">Presentations on renewable energy integration and quantum circuit design by
+              industry leaders.</p>
+          </div>
+        </div>
+
+        <div class="timeline-container left reveal-left delay-300">
+          <div class="glass-card" style="padding: 2rem;">
+            <div style="font-family: var(--font-mono); color: var(--accent-cyber); margin-bottom: 0.5rem;">August 2026
+            </div>
+            <h3>VLSI Design Workshop</h3>
+            <p style="margin-top: 1rem;">Hands-on training session on silicon chip architecture and embedded C
+              programming.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="padding: 4rem 0 2rem; background: rgba(10, 10, 10, 0.8); border-top: 1px solid rgba(0, 240, 255, 0.1); backdrop-filter: blur(10px); position: relative; z-index: 10;">
+    <div class="container">
+      <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(0, 240, 255, 0.1); padding-bottom: 2rem;">
+        <div>
+          <h3 style="color: #fff; margin-bottom: 1rem; font-family: var(--font-main); letter-spacing: 1px;">Nandha Engineering College</h3>
+          <p class="text-gradient" style="font-weight: 700; font-size: 1.2rem; margin-bottom: 1rem; letter-spacing: 0.5px;">Department of EEE</p>
+          <p class="text-muted" style="line-height: 1.6;">Empowering the next generation of Electrical and Electronics Engineers to build a sustainable, futuristic world.</p>
+        </div>
+        <div>
+          <h4 style="color: #fff; margin-bottom: 1.5rem; font-family: var(--font-mono); letter-spacing: 1px;">Contact Info</h4>
+          <ul style="list-style: none; padding: 0; color: var(--text-muted); line-height: 2;">
+            <li style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyber)" stroke-width="2" style="flex-shrink: 0; margin-top: 5px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 
+              <span>Erode - Perundurai Main Road, Valkaiparai, Erode, Tamil Nadu 638052</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyber)" stroke-width="2" style="flex-shrink: 0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> 
+              <span>+91 0424 222 0711</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyber)" stroke-width="2" style="flex-shrink: 0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> 
+              <span>info@nandhaengg.org</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom" style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+        <p>&copy; 2026 AMPEREX - Nandha Engineering College. Engineered for the future.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cursor.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const timeline = document.querySelector('.timeline');
+      const sparkContainer = document.querySelector('.timeline-spark');
+      const nodes = document.querySelectorAll('.timeline-container');
+
+      function createSpark() {
+        for (let i = 0; i < 5; i++) {
+          const spark = document.createElement('div');
+          spark.className = 'electric-spark';
+          const angle = Math.random() * 360;
+          spark.style.setProperty('--angle', `${angle}deg`);
+          spark.style.animation = `spark-shoot ${0.2 + Math.random() * 0.4}s ease-out forwards`;
+          
+          sparkContainer.appendChild(spark);
+          
+          setTimeout(() => {
+            spark.remove();
+          }, 600);
+        }
+      }
+
+      if (timeline) {
+        let lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        window.addEventListener('scroll', () => {
+          const rect = timeline.getBoundingClientRect();
+          const windowHeight = window.innerHeight;
+          const triggerPoint = windowHeight * 0.6;
+
+          let progress = (triggerPoint - rect.top) / rect.height;
+          progress = Math.max(0, Math.min(1, progress));
+
+          timeline.style.setProperty('--scroll-progress', progress);
+
+          // Generate sparks if we are scrolling
+          const st = window.pageYOffset || document.documentElement.scrollTop;
+          if (Math.abs(st - lastScrollTop) > 5) {
+            createSpark();
+            lastScrollTop = st <= 0 ? 0 : st;
+          }
+
+          // Power up nodes
+          nodes.forEach(node => {
+            const nodeRect = node.getBoundingClientRect();
+            if (triggerPoint >= nodeRect.top + 50) {
+              node.classList.add('powered');
+            } else {
+              node.classList.remove('powered');
+            }
+          });
+        });
+
+        window.dispatchEvent(new Event('scroll'));
+      }
+    });
+  </script>
+</body>
+
+</html>

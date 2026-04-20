@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | AMPEREX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Background Systems -->
+  <div id="canvas-container"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 0L35 15H25V40L5 20H15V0H20Z" fill="url(#paint_logo)"/>
+          <path d="M12 25H28M8 30H32" stroke="#00F0FF" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="paint_logo" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#00F0FF"/>
+              <stop offset="1" stop-color="#FF003C"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        AMPEREX
+      </a>
+      <button class="menu-toggle">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="faculty.html">Faculty</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html" class="btn-nav">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1 class="glow-text reveal">About <span class="text-gradient">AMPEREX</span></h1>
+      <p class="reveal delay-100">Pioneering the next era of electrical systems, embedded technologies, and power intelligence.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="glass-card reveal">
+        <h2 style="margin-bottom: 2rem;">Vision & Mission</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem;">
+          <div>
+            <h3 class="text-gradient" style="margin-bottom: 1rem;">Our Vision</h3>
+            <p>To foster academic excellence imparting knowledge in Electrical, Electronics and allied disciplines to meet the changing needs of the society.</p>
+          </div>
+          <div>
+            <h3 class="text-gradient" style="margin-bottom: 1rem;">Our Mission</h3>
+            <ul style="list-style: none; padding: 0;">
+              <li style="margin-bottom: 1rem; position: relative; padding-left: 1.5rem;">
+                <span style="position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--accent-cyber); border-radius: 50%;"></span>
+                To equip the students with leadership qualities for accepting the challenges in various engineering sectors.
+              </li>
+              <li style="margin-bottom: 1rem; position: relative; padding-left: 1.5rem;">
+                <span style="position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--accent-cyber); border-radius: 50%;"></span>
+                To excel in the thrust areas of Electrical and Electronics Engineering to solve real-world problems.
+              </li>
+              <li style="margin-bottom: 1rem; position: relative; padding-left: 1.5rem;">
+                <span style="position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--accent-cyber); border-radius: 50%;"></span>
+                To empower the students to adapt the latest technologies by providing an innovative learning environment.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="glass-card reveal" style="margin-top: 3rem;">
+        <h2 style="margin-bottom: 1.5rem;">Message from the <span class="text-gradient">HOD</span></h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
+          <div style="flex: 1 1 300px;">
+            <p style="margin-bottom: 1rem; line-height: 1.8;">"I welcome you to the Department of Electrical and Electronics Engineering. Electrical Engineering evaluates the application of electrical energy. It is an active engineering area with numerous prospects for graduates."</p>
+            <p style="margin-bottom: 1rem; line-height: 1.8;">"Our faculty members have a strong sense of responsibility to provide high-quality education and to equip students with leadership qualities for accepting challenges in various engineering sectors."</p>
+            <p style="line-height: 1.8;">"I am confident that our students will be competitive in the real world and make significant contributions to the technological advancements of the future."</p>
+            <h4 class="text-gradient" style="margin-top: 1.5rem;">- Dr. Ramani G.</h4>
+            <p class="text-muted" style="font-size: 0.9rem;">Head of the Department, EEE</p>
+          </div>
+          <div style="flex: 0 1 250px; text-align: center;">
+             <div style="width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, #111, #222); border: 3px solid var(--accent-cyber); margin: 0 auto; overflow: hidden; box-shadow: 0 0 30px rgba(0,240,255,0.2);">
+                <img src="images/placeholder.png" alt="Dr. Ramani G." style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) contrast(1.1);">
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="padding: 4rem 0 2rem; background: rgba(10, 10, 10, 0.8); border-top: 1px solid rgba(0, 240, 255, 0.1); backdrop-filter: blur(10px); position: relative; z-index: 10;">
+    <div class="container">
+      <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(0, 240, 255, 0.1); padding-bottom: 2rem;">
+        <div>
+          <h3 style="color: #fff; margin-bottom: 1rem; font-family: var(--font-main); letter-spacing: 1px;">Nandha Engineering College</h3>
+          <p class="text-gradient" style="font-weight: 700; font-size: 1.2rem; margin-bottom: 1rem; letter-spacing: 0.5px;">Department of EEE</p>
+          <p class="text-muted" style="line-height: 1.6;">Empowering the next generation of Electrical and Electronics Engineers to build a sustainable, futuristic world.</p>
+        </div>
+        <div>
+          <h4 style="color: #fff; margin-bottom: 1.5rem; font-family: var(--font-mono); letter-spacing: 1px;">Contact Info</h4>
+          <ul style="list-style: none; padding: 0; color: var(--text-muted); line-height: 2;">
+            <li style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyber)" stroke-width="2" style="flex-shrink: 0; margin-top: 5px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 
+              <span>Erode - Perundurai Main Road, Valkaiparai, Erode, Tamil Nadu 638052</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyber)" stroke-width="2" style="flex-shrink: 0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> 
+              <span>+91 0424 222 0711</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyber)" stroke-width="2" style="flex-shrink: 0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> 
+              <span>info@nandhaengg.org</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom" style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+        <p>&copy; 2026 AMPEREX - Nandha Engineering College. Engineered for the future.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>
